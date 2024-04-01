@@ -27,3 +27,4 @@ genai.configure(api_key="AIzaSyCX26sNsvi880T7V_Yrl94yO9TxXbnerbo")
 model = genai.GenerativeModel('gemini-pro')
 
 #************************ CODE ************************
+#start here
