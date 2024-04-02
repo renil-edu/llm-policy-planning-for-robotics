@@ -1,20 +1,22 @@
 import pathlib
 import textwrap
 
-""" 
+"""
 package dependencies you might need:
 
-(make sure python is installed eg. via brew)
+(make sure python is installed eg. via brew **MAKE SURE >Python 3.9**)
 pip install google
 pip install google-generativeai
 
 """
 
-import google.generativeai as genai  
+import google.generativeai as genai
 
 from IPython.display import display
 from IPython.display import Markdown
 
+import os
+from dotenv import load_dotenv
 
 # def to_markdown(text):
 #   text = text.replace('•', '  *')
@@ -22,7 +24,13 @@ from IPython.display import Markdown
 
 """ keys: do not modify """
 
-genai.configure(api_key="AIzaSyCX26sNsvi880T7V_Yrl94yO9TxXbnerbo")
+# Load environment variables from .env file
+load_dotenv()
+
+# Get API key from environment variable
+API_KEY = os.getenv("GOOGLE_API_KEY")
+
+genai.configure(api_key=API)
 model = genai.GenerativeModel('gemini-pro')
 
 input_data = []
@@ -63,5 +71,7 @@ while(confidence < 85):
 
 # to_markdown(response.text)
 #print(response.text)
+
+
 
 
