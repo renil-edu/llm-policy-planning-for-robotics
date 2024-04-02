@@ -3,6 +3,9 @@
 import pathlib
 import textwrap
 
+import os
+from dotenv import load_dotenv
+
 """
 package dependencies you might need:
 
@@ -25,7 +28,11 @@ from IPython.display import Markdown
 
 """ keys: do not modify """
 
-genai.configure(api_key="AIzaSyCX26sNsvi880T7V_Yrl94yO9TxXbnerbo")
+load_dotenv()
+
+API_KEY = os.getenv("GOOGLE_API_KEY")
+
+genai.configure(api_key=API_KEY)
 model = genai.GenerativeModel('gemini-pro')
 
 #************************ CODE ************************
