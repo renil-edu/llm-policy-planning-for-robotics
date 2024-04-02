@@ -30,7 +30,7 @@ load_dotenv()
 # Get API key from environment variable
 API_KEY = os.getenv("GOOGLE_API_KEY")
 
-genai.configure(api_key=API)
+genai.configure(api_key=API_KEY)
 model = genai.GenerativeModel('gemini-pro')
 
 input_data = []
@@ -61,7 +61,7 @@ while(confidence < 85):
         i -= 1
     try:
         confidence = int(string_confidence) #parse the value to a number
-        print("confidence", confidence, " \n"); 
+        print("confidence", confidence, " \n");
     except:
         print("fail, this was the output ", string_confidence, "\n")
         confidence = 0
