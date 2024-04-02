@@ -4,7 +4,7 @@ import textwrap
 """ 
 package dependencies you might need:
 
-(make sure python is installed eg. via brew)
+(make sure python is installed eg. via brew **MAKE SURE >Python 3.9**)
 pip install google
 pip install google-generativeai
 
@@ -28,5 +28,7 @@ model = genai.GenerativeModel('gemini-pro')
 response = model.generate_content("What is the meaning of life?")
 # to_markdown(response.text)
 print(response.text)
+
+
 
 
