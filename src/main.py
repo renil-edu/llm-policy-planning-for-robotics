@@ -3,16 +3,18 @@
 import pathlib
 import textwrap
 
-""" 
+"""
 package dependencies you might need:
 
 (make sure python is installed eg. via brew)
 pip install google
 pip install google-generativeai
+pip install python-dotenv
+pip install ipython
 
 """
 
-import google.generativeai as genai  
+import google.generativeai as genai
 
 from IPython.display import display
 from IPython.display import Markdown
