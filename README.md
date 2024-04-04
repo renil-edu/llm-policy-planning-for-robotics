@@ -1,4 +1,4 @@
-# llm-planning
+# LLM-planning
 
 This is the repository for the CS 309: FRI Robot Learning class.
 
@@ -28,4 +28,5 @@ pip install ipython
 ```
 
 # Contributors
+
 Kyler Larsen, Michael Goppert, Rhea Rai, Renil Gupta, Evan Kuo
