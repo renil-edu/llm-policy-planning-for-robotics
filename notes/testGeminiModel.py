@@ -38,7 +38,7 @@ possible_instructions = ["ping pong", "dancing", "rearrangement", "set up plates
 
 input_prompt = "Play ping pong and then play dance"
 
-scaffolded_prompt = "Give a detailed step by step plan for the following input for a robot using rospy instructions: " + input_prompt + ". "
+scaffolded_prompt = "Give a detailed step by step plan for the following input for a robot in English steps that are easy to understand, with no other numbers. There should be no headings, just a series of tasks to do total." + input_prompt + ". "
 scaffolded_prompt += "Separate it into only the following instructions: "
 
 for instr in possible_instructions:
