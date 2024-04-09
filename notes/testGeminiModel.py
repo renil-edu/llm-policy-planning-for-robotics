@@ -61,7 +61,9 @@ queue.append(scaffolded_prompt)
 while(len(queue) > 0):
     curr_prompt = queue.pop(0)
     response = model.generate_content(curr_prompt)
-    print(response.text)
+    while(response.text[0] != '1'): # get the correct format
+        response = model.generate_content(curr_prompt)
+    #print(response.text)
     #from the response, we now want to process it and generate subprompts.
     count_looking_for = 2
     counter = 0
@@ -82,11 +84,11 @@ while(len(queue) > 0):
 
         for sub_string in prompt_split_by_spaces:
             for instr in possible_instructions:
-                if(instr.lower() == sub_string.lower()):
+                if(instr.lower() == sub_string.lower() or (instr.lower() in sub_string.lower())):
                     add_to_hierarchy_between_queue = False
                     instruction_buffer = instr #mark this as our instruction
 
-        print(add_to_hierarchy_between_queue, " ", prompt_split_by_spaces)
+        #print(add_to_hierarchy_between_queue, " ", prompt_split_by_spaces)
         if(add_to_hierarchy_between_queue):
             final_subtask_string = create_subtask_string(subtask_string)
             queue.append(final_subtask_string)
@@ -96,7 +98,7 @@ while(len(queue) > 0):
         #we want to increase the number we are looking for
         count_looking_for += 1 
 
-    print(response.text)
+    #print(response.text)
 
     confidence_text = model.generate_content("output exactly 1 number with your confidence level in percent for the previous instruction")
     i = 0
@@ -111,9 +113,9 @@ while(len(queue) > 0):
         i -= 1
     try:
         confidence = int(string_confidence) #parse the value to a number
-        print("confidence", confidence, " \n")
+        #print("confidence", confidence, " \n")
     except:
-        print("fail, this was the output ", string_confidence, "\n")
+        #print("fail, this was the output ", string_confidence, "\n")
         confidence = 0
 
 
