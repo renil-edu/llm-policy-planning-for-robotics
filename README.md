@@ -18,13 +18,36 @@ GOOGLE_API_KEY='<YOUR_API_KEY>'
 
 ## Dependencies
 
-Assuming you are in a container with Python 3.10+
+Assuming you are in a container with Python 3.9+
+
+### Gemini:
 
 ```
 pip install google
 pip install google-generativeai
 pip install python-dotenv
 pip install ipython
+```
+
+### Minibehavior:
+
+First, clone the repo:
+```
+https://github.com/StanfordVL/mini_behavior.git
+```
+
+Then,
+```
+pip install gym-minigrid==1.0.3
+pip install setuptools==65.5.0
+pip install gym==0.21.0
+pip install stable-baselines3==1.6.2
+```
+
+Finally,
+```
+cd minibehavior
+pip install -e .
 ```
 
 # Contributors
