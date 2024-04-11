@@ -48,7 +48,7 @@ possible_instructions = ["ping_pong()", "dancing()", "rearrangement()", "set_up_
 input_prompt = "Play ping pong and then play dance, and then put these books back on the shelf in the correct order"
 input_prompt = str(input("What do you want me to do? \n"))
 
-scaffolded_prompt = "Give a detailed step by step plan for the following input for a robot in steps that are easy to understand, with no other numbers. There should be no headings, just a series of tasks to do total. It should just be a list of tasks with numerical order, with no seperation." + input_prompt + ". "
+scaffolded_prompt = "Give a detailed, numbered, and step by step plan for the following input for a robot who can only call the following functions, with no other numbers. There should be no headings, just a series of function calls (specified exactly above) preceeded by their ordering. Do not do any extraneous actions, only what is necessary. Do this in as few calls as possible." + input_prompt + ". "
 scaffolded_prompt += "Separate it using the minimum of whichever of the following instructions is necessary: "
 
 for instr in possible_instructions:
