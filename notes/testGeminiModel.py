@@ -49,7 +49,7 @@ input_prompt = "Play ping pong and then play dance, and then put these books bac
 input_prompt = str(input("What do you want me to do? \n"))
 
 scaffolded_prompt = "Give a detailed step by step plan for the following input for a robot in steps that are easy to understand, with no other numbers. There should be no headings, just a series of tasks to do total. It should just be a list of tasks with numerical order, with no seperation." + input_prompt + ". "
-scaffolded_prompt += "Separate it using whichever of the following instructions is necessary: "
+scaffolded_prompt += "Separate it using the minimum of whichever of the following instructions is necessary: "
 
 for instr in possible_instructions:
     scaffolded_prompt += instr + " "
@@ -59,7 +59,9 @@ confidence = 0
 final_output = []
 queue = []
 queue.append(scaffolded_prompt)
-while(len(queue) > 0):
+max_iterations = 15
+curr_iterations = 0
+while(len(queue) > 0 and curr_iterations < max_iterations):
     curr_prompt = queue.pop(0)
     response = model.generate_content(curr_prompt)
     while(response.text[0] != '1'): # get the correct format
@@ -90,7 +92,6 @@ while(len(queue) > 0):
             final_subtask_string = create_subtask_string(subtask_string)
             queue.append(final_subtask_string)
         else:
-            print("Appended ", instruction_buffer, " to the final instruction list")
             final_output.append(instruction_buffer)
 
         #we want to increase the number we are looking for
@@ -111,8 +112,11 @@ while(len(queue) > 0):
         confidence = int(string_confidence) #parse the value to a number
     except:
         confidence = 0
+    curr_iterations += 1
+    print(curr_iterations)
 
-
+if(curr_iterations >= max_iterations):
+    print("Generation failed, model output this: ")
 print(final_output)
 
 
