@@ -1,4 +1,6 @@
 .env
 .DS_Store
 
+script.py
+
 mini_behavior/

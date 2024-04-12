@@ -118,7 +118,3 @@ while(len(queue) > 0 and curr_iterations < max_iterations):
 if(curr_iterations >= max_iterations):
     print("Generation failed, model output this: ")
 print(final_output)
-
-
-
-
