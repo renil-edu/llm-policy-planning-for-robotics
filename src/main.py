@@ -4,6 +4,7 @@ import google.generativeai as genai
 from IPython.display import display
 from IPython.display import Markdown
 import os
+import sys
 from dotenv import load_dotenv
 
 # Load environment variables from .env file
@@ -15,9 +16,9 @@ genai.configure(api_key=API_KEY)
 model = genai.GenerativeModel('gemini-pro')
 
 # Fetch task
-def get_task() -> str:
+def get_task(task_loc: str) -> str:
     # Grab from task.txt
-    with open('src/task.txt', 'r') as t:
+    with open(task_loc, 'r') as t:
         task = t.read().replace('\n', ' ')
 
     return task
@@ -56,8 +57,11 @@ def create_script(function_list: list[str]) -> None:
     return
 
 def main():
+    # Get task location
+    task_loc = 'src/task.txt' if len(sys.argv) == 1 else sys.argv[1]
+
     # Fetch task
-    task = get_task()
+    task = get_task(task_loc)
     print(task)
 
     # Fill in prompt template
