@@ -120,6 +120,7 @@ def get_tasks(prompt: str) -> None:
 def main():
     input_task = get_task()
     scaffolded_prompt = form_prompt(input_task)
+    #separate the prompt into tasks
     get_tasks(scaffolded_prompt)
     create_script(final_output)
     print(final_output)
