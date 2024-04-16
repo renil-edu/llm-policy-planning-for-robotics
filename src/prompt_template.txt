@@ -1,0 +1,28 @@
+Give a step-by-step plan for a robot to accomplish the task labeled
+with [TASK].
+
+Use only the following functions, listed by the label [AVAILABLE FUNCTIONS].
+The robot can only support the instructions explicitly listed there.
+Additional descriptions of what each function does is available following
+the [FUNCTION DESCRIPTIONS] label.
+
+There should be no headings or descriptions in the final output.
+Output only the necessary space-separated functions.
+Use the least number of tasks possible to achieve the task.
+
+If you cannot perform a task given the functions available, instead
+output only print('ERR').
+
+
+[AVAILABLE FUNCIONS]
+ping_pong()
+dancing()
+rearrangement()
+set_up_plates()
+
+
+[FUNCTION DESCRIPTIONS]
+ping_pong(): Directs the robot up to play the ping-pong game against an opponent.
+dancing(): Directs the robot to perform a dance.
+rearrangement(): Directs the robot to perform a task to rearrange the plates on a table.
+set_up_plates(): Directs the robot to set the table with plates.

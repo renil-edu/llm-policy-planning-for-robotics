@@ -1,0 +1,5 @@
+# import boilerplate here
+# (we have none right now)
+
+# start of generated script
+if __name__ == '__main__':

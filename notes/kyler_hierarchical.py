@@ -33,6 +33,20 @@ API_KEY = os.getenv("GOOGLE_API_KEY")
 genai.configure(api_key=API_KEY)
 model = genai.GenerativeModel('gemini-pro')
 
+# create script.py
+SCRIPT_BOILERPLATE = '''# import boilerplate here
+# (we have none right now)
+
+# start of generated script
+if __name__ == '__main__':
+'''
+def create_script(function_list: list[str]) -> None:
+    with open('script.py', 'w') as s:
+        s.write(SCRIPT_BOILERPLATE)
+        for function in function_list:
+            s.write(f'\t{function}\n')
+    return
+
 #generate the string (this will need to be updated when we make it better)
 def create_subtask_string(subtask_string_raw):
     result_subtask_string = "Give a detailed step by step plan for the following input for a robot in English steps that are easy to understand, with no other numbers. There should be no headings, just a series of tasks to do total. It should just be a list of tasks with numerical order, with no seperation." + subtask_string_raw + ". "
@@ -117,4 +131,6 @@ while(len(queue) > 0 and curr_iterations < max_iterations):
 
 if(curr_iterations >= max_iterations):
     print("Generation failed, model output this: ")
+create_script(final_output)
 print(final_output)
+
