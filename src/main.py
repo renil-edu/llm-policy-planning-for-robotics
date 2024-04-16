@@ -74,6 +74,11 @@ def main():
 
     # Fill in script.py
     create_script(result)
+ 
+    # Output for testing
+    out_loc = f'out/{os.path.splitext(os.path.basename(task_loc))[0]}.out'
+    with open(out_loc, 'w') as o:
+        o.write(f'{result}')
 
 if __name__ == '__main__':
     main()
