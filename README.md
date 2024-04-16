@@ -44,9 +44,14 @@ pip install gym==0.21.0
 pip install stable-baselines3==1.6.2
 ```
 
+Potentially may need to upload the wheel version with the following command:
+```
+pip install --upgrade pip wheel==0.38.4 setuptools==65.5.1 
+```
+
 Finally,
 ```
-cd minibehavior
+cd mini_behavior
 pip install -e .
 ```
 
