@@ -4,3 +4,5 @@
 script.py
 
 mini_behavior/
+
+__pycache__/

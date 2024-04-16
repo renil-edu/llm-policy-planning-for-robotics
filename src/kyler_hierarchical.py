@@ -111,14 +111,14 @@ def get_tasks(prompt: str) -> None:
                 final_output.append(instruction_buffer)
 
             #we want to increase the number we are looking for
-            count_looking_for += 1 
+            count_looking_for += 1
         curr_iterations += 1
 
         if(curr_iterations >= max_iterations):
             print("Generation failed, model output this: ")
 
-def main():
-    task_loc = 'src/task.txt' if len(sys.argv) == 1 else sys.argv[1]
+def main(main_src=None):
+    task_loc = main_src if main_src else 'src/task.txt' if len(sys.argv) == 1 else sys.argv[1]
     input_task = get_task(task_loc)
 
 
