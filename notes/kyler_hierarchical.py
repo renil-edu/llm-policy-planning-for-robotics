@@ -1,5 +1,6 @@
 import pathlib
 import textwrap
+import sys
 
 """
 package dependencies you might need:
@@ -41,6 +42,14 @@ SCRIPT_BOILERPLATE = '''# import boilerplate here
 if __name__ == '__main__':
 '''
 possible_instructions = ["ping_pong()", "dancing()", "rearrangement()", "set_up_plates()", "print(\'ERR\')"]
+
+# Fetch task
+def get_task() -> str:
+    # Grab from task.txt
+    with open(sys.argv[1], 'r') as t:
+        task = t.read().replace('\n', ' ')
+
+    return task
 
 def create_script(function_list: list[str]) -> None:
     with open('script.py', 'w') as s:
@@ -109,7 +118,7 @@ def get_tasks(prompt: str) -> None:
             print("Generation failed, model output this: ")
 
 def main():
-    input_task = input("What would you like me to do? \n")
+    input_task = get_task()
     scaffolded_prompt = form_prompt(input_task)
     get_tasks(scaffolded_prompt)
     create_script(final_output)
