@@ -44,9 +44,9 @@ if __name__ == '__main__':
 possible_instructions = ["ping_pong()", "dancing()", "rearrangement()", "set_up_plates()", "print(\'ERR\')"]
 
 # Fetch task
-def get_task() -> str:
+def get_task(loc: str) -> str:
     # Grab from task.txt
-    with open(sys.argv[1], 'r') as t:
+    with open(loc, 'r') as t:
         task = t.read().replace('\n', ' ')
 
     return task
@@ -118,12 +118,23 @@ def get_tasks(prompt: str) -> None:
             print("Generation failed, model output this: ")
 
 def main():
-    input_task = get_task()
+    task_loc = 'src/task.txt' if len(sys.argv) == 1 else sys.argv[1]
+    input_task = get_task(task_loc)
+
+
     scaffolded_prompt = form_prompt(input_task)
+
     #separate the prompt into tasks
+
     get_tasks(scaffolded_prompt)
+
     create_script(final_output)
+
     print(final_output)
+
+    out_loc = f'out/{os.path.splitext(os.path.basename(task_loc))[0]}.out'
+    with open(out_loc, 'w') as o:
+        o.write(f'{final_output}')
 
 if __name__ == '__main__':
     main()
