@@ -56,9 +56,9 @@ def create_script(function_list: list[str]) -> None:
             s.write(f'\t{function}\n')
     return
 
-def main():
+def main(main_src=None):
     # Get task location
-    task_loc = 'src/task.txt' if len(sys.argv) == 1 else sys.argv[1]
+    task_loc = main_src if main_src else 'src/task.txt' if len(sys.argv) == 1 else sys.argv[1]
 
     # Fetch task
     task = get_task(task_loc)
