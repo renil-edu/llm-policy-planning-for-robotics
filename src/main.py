@@ -44,7 +44,7 @@ def prompt_llm(prompt: str) -> list[str]:
 
 # Create script.py
 def create_script(function_list: list[str]) -> None:
-    # Get script template
+    # Get from script_template.txt
     with open('src/script_template.txt', 'r') as t:
         script_template = t.read()
 
