@@ -26,7 +26,7 @@ def get_task(loc: str) -> str:
 
 def form_prompt(task: str) -> str:
     # Grab from prompt_template.txt
-    with open('notes/hierarchical_prompt.txt', 'r') as p:
+    with open('src/hierarchical_prompt.txt', 'r') as p:
         prompt_template = p.read()
 
     # Form prompt string
@@ -36,8 +36,8 @@ def form_prompt(task: str) -> str:
 
 # Dissolve the task into multiple subtasks
 possible_instructions = ["ping_pong()", "dancing()", "rearrangement()", "set_up_plates()", "print(\'ERR\')"]
-final_output = []
-def get_tasks(prompt: str) -> None:
+def get_tasks(prompt: str) -> list[str]:
+    final_output = []
     queue = []
     queue.append(prompt)
 
@@ -83,6 +83,8 @@ def get_tasks(prompt: str) -> None:
         if(curr_iterations >= max_iterations):
             print("Generation failed, model output this: ")
 
+    return final_output
+
 # Create script.py
 def create_script(function_list: list[str]) -> None:
     # Get from script_template.txt
@@ -103,7 +105,7 @@ def main(main_src=None):
     scaffolded_prompt = form_prompt(input_task)
 
     # Separate the prompt into tasks
-    get_tasks(scaffolded_prompt)
+    final_output = get_tasks(scaffolded_prompt)
     create_script(final_output)
     print(final_output)
 
