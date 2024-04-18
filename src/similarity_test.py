@@ -1,7 +1,32 @@
 #ping_pong()", "dancing()", "rearrangement()", "set_up_plates()
+#python src/similarity_test.py out/test_task.out out/test_task.ok  
 
 # import ast
 from math import sqrt
+import sys
+
+# check cmd line args format correct
+if len(sys.argv) != 3:
+    print("Usage: python script.py <out_file> <ok_file>")
+    sys.exit(1)
+
+out_file = sys.argv[1]
+ok_file = sys.argv[2]
+
+
+# out_text = "['dancing()', 'rearrangement()']" #this is for debug
+# ok_text = "['dancing()', 'rearrangement()', 'set_up_plates()']" #this is for debug
+
+# read output file
+with open(out_file, "r") as f:
+    out_text = f.read().strip()
+
+# read ok file
+with open(ok_file, "r") as f:
+    ok_text = f.read().strip()
+
+
+# Now continue with the rest of your script...
 
 
 
@@ -21,9 +46,6 @@ for row in similarity_matrix:
 
 
 #grab word count
-
-out_text = "['dancing()', 'rearrangement()']" #TODO: change this to files later
-ok_text = "['dancing()', 'rearrangement()', 'set_up_plates()']"
 
 # split this text and compare each item out vs ok and add the similiarity score between the terms (add -1 if it doesn't exist)
 
