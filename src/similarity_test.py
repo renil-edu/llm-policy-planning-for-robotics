@@ -1,6 +1,8 @@
 #ping_pong()", "dancing()", "rearrangement()", "set_up_plates()
 
 # import ast
+from math import sqrt
+
 
 
 api = ["ping_pong()", "dancing()", "rearrangement()", "set_up_plates()"]
@@ -20,8 +22,8 @@ for row in similarity_matrix:
 
 #grab word count
 
-out_text = "['dancing()', 'set_up_plates()']" #TODO: change this to files later
-ok_text = "['dancing()', 'rearrangement()']"
+out_text = "['dancing()', 'rearrangement()']" #TODO: change this to files later
+ok_text = "['dancing()', 'rearrangement()', 'set_up_plates()']"
 
 # split this text and compare each item out vs ok and add the similiarity score between the terms (add -1 if it doesn't exist)
 
@@ -56,16 +58,15 @@ for i in range(len(api)):
 
 
 # parse line by line and total similiarty differences
-out_terms = [term.strip(" '") for term in out_text.strip("[]").split(", ")]
-ok_terms = [term.strip(" '") for term in ok_text.strip("[]").split(", ")]
-# get similarity
-# get similarity
+out_terms = [term.strip(" '") for term in out_text.strip("[]").split(", ") if term.strip(" '") in api]
+ok_terms = [term.strip(" '") for term in ok_text.strip("[]").split(", ") if term.strip(" '") in api]
+
+
+#similarity stuff
 total_similarity_score = 0
 total_ok_score = 0
 
-for i in range(len(ok_terms)):
-    out_term = out_terms[i]
-    ok_term = ok_terms[i]
+for out_term, ok_term in zip(out_terms, ok_terms):
     if out_term in api and ok_term in api:
         out_index = api.index(out_term)
         ok_index = api.index(ok_term)
@@ -90,5 +91,31 @@ print("similarity score cumalative: ", total_similarity_score)
 
 print("standardized score: ", standardized_similarity_score)
 
-    
+# cosine similiarty ??
+
+def dot_product(vector1, vector2):
+    return sum(x * y for x, y in zip(vector1, vector2))
+
+def magnitude(vector):
+    return sqrt(sum(x ** 2 for x in vector))
+
+#convert to vector
+ok_vector = [ok_count[item] for item in api]
+output_vector = [out_count[item] for item in api]
+
+dot_product_value = dot_product(ok_vector, output_vector)
+
+ok_magnitude = magnitude(ok_vector)
+output_magnitude = magnitude(output_vector)
+
+#calc cosign similairty
+if ok_magnitude != 0 and output_magnitude != 0:
+    cosine_similarity = dot_product_value / (ok_magnitude * output_magnitude)
+else:
+    cosine_similarity = 0  #if mag(v)=0, just put 0
+
+print("cosine similiarty:", cosine_similarity)
+
+
+
 
