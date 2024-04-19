@@ -26,9 +26,6 @@ with open(ok_file, "r") as f:
     ok_text = f.read().strip()
 
 
-# Now continue with the rest of your script...
-
-
 
 api = ["ping_pong()", "dancing()", "rearrangement()", "set_up_plates()"]
 
