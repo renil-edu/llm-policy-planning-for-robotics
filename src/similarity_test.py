@@ -7,7 +7,7 @@ import sys
 
 # check cmd line args format correct
 if len(sys.argv) != 3:
-    print("Usage: python script.py <out_file> <ok_file>")
+    print("Usage: python similarity_test.py <out_file> <ok_file>")
     sys.exit(1)
 
 out_file = sys.argv[1]
