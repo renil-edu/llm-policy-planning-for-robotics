@@ -14,7 +14,7 @@ If you cannot perform a task given the functions available, instead
 output only print('ERR').
 
 
-[AVAILABLE FUNCIONS]
+[AVAILABLE FUNCTIONS]
 ping_pong()
 dancing()
 rearrangement()

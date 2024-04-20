@@ -26,7 +26,7 @@ def get_task(task_loc: str) -> str:
 # Fetch and form prompt template string
 def form_prompt(task: str) -> str:
     # Grab from prompt_template.txt
-    with open('src/prompt_template.txt', 'r') as p:
+    with open('src/single_layer_prompt.txt', 'r') as p:
         prompt_template = p.read()
 
     # Form prompt string
@@ -62,7 +62,6 @@ def main(main_src=None):
 
     # Fetch task
     task = get_task(task_loc)
-    print(task)
 
     # Fill in prompt template
     prompt = form_prompt(task)
