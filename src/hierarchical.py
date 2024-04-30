@@ -39,12 +39,20 @@ possible_instructions = ["ping_pong()", "dancing()", "rearrangement()", "set_up_
 def get_tasks(prompt: str) -> list[str]:
     final_output = []
     queue = []
-    queue.append(prompt)
+    queue.append((prompt, False))
 
     max_iterations = 15
     curr_iterations = 0
     while(len(queue) > 0 and curr_iterations < max_iterations):
-        curr_prompt = queue.pop(0)
+        curr_tuple = queue.pop(0)
+        curr_prompt = curr_tuple[0]
+        finished_task = curr_tuple[1]
+
+        #if we have a finished task in our queue
+        if(finished_task):
+            final_output.append(curr_prompt)
+            continue
+        
         response = model.generate_content(curr_prompt)
 
         while(response.text[0] != '1'): # Get the correct format
@@ -72,9 +80,9 @@ def get_tasks(prompt: str) -> list[str]:
 
             if(add_to_hierarchy_between_queue):
                 final_subtask_string = form_prompt(subtask_string)
-                queue.append(final_subtask_string)
+                queue.append((final_subtask_string, False))
             else:
-                final_output.append(instruction_buffer)
+                queue.append((instruction_buffer, True))
 
             # We want to increase the number we are looking for
             count_looking_for += 1
