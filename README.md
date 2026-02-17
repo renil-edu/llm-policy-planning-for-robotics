@@ -1,8 +1,10 @@
 # LLM-planning
 
-This is the repository for the CS 309: FRI Robot Learning class.
+This is the repository for our Robot Learning research.
 
 We have created an LLM-based planning script to guide a robot in taking and processing natural language instructions.
+
+**Research paper draft viewable in `LLM Policy Planner Paper.pdf`. This details our abstract, research motivation, methodology, and findings.** 
 
 # Quick Start
 
